@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kiruthika Venkatesan — Sr PM-Tech, AI Monetization</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=Syne+Mono&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --ink: #1a1410;
+    --surface: #ede8df;
+    --surface2: #e3ddd3;
+    --accent: #8b4a1c;
+    --accent2: #2d6b4a;
+    --accent3: #1c3d6b;
+    --gold: #c49a28;
+    --muted: #7a6e62;
+    --border: rgba(26,20,16,0.1);
+    --card: #faf7f2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 56px;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  nav ul { list-style: none; display: flex; gap: 36px; align-items: center; }
+
+  nav ul a {
+    text-decoration: none;
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding: 130px 56px 80px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+  }
+
+  /* Decorative large letter */
+  .hero::before {
+    content: 'KV';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28rem;
+    font-weight: 700;
+    color: rgba(139,74,28,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(139,74,28,0.25);
+    padding: 7px 16px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .hero-badge span {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 2s infinite;
+  }
+
+  @keyframes blink {
+    0%,100% { opacity:1; } 50% { opacity:0.2; }
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+    animation: fadeUp 0.5s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 500px;
+    margin-bottom: 44px;
+    animation: fadeUp 0.5s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    animation: fadeUp 0.5s 0.3s ease both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(139,74,28,0.2);
+  }
+
+  .btn-outline {
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    background: transparent;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  /* HERO RIGHT — stat stack */
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    animation: fadeUp 0.5s 0.2s ease both;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-row {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .stat-row:hover {
+    background: var(--surface);
+    transform: translateX(4px);
+  }
+
+  .stat-row:first-child { border-radius: 4px 4px 0 0; }
+  .stat-row:last-child { border-radius: 0 0 4px 4px; }
+
+  .stat-label-r {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .stat-val-r {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-val-r.green { color: var(--accent2); }
+  .stat-val-r.blue { color: var(--accent3); }
+  .stat-val-r.gold { color: var(--gold); }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 14px 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  .ticker-track {
+    display: flex;
+    gap: 0;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-item {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0 40px;
+    color: rgba(245,240,232,0.6);
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .ticker-item span { color: var(--gold); margin-right: 8px; }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 96px 56px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 56px;
+  }
+
+  /* ── EXPERTISE ── */
+  .expertise { background: var(--ink); color: var(--bg); }
+  .expertise .section-label { color: var(--gold); }
+  .expertise .section-title { color: var(--bg); }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .exp-item {
+    background: rgba(255,255,255,0.02);
+    padding: 36px 30px;
+    border-top: 2px solid transparent;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .exp-item:hover {
+    background: rgba(255,255,255,0.05);
+    border-top-color: var(--gold);
+  }
+
+  .exp-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+
+  .exp-item h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--bg);
+  }
+
+  .exp-item p {
+    font-size: 0.83rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.5);
+  }
+
+  /* ── PROJECTS ── */
+  .projects { background: var(--bg); }
+
+  .proj-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .proj-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .proj-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(26,20,16,0.1);
+  }
+
+  .proj-card.wide {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .proj-visual {
+    background: linear-gradient(145deg, #1a1410 0%, #2d1f14 100%);
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .proj-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 25% 75%, rgba(196,154,40,0.2) 0%, transparent 55%);
+  }
+
+  .proj-visual.green {
+    background: linear-gradient(145deg, #0d1f18 0%, #142b1f 100%);
+  }
+
+  .proj-visual.green::before {
+    background: radial-gradient(circle at 30% 60%, rgba(45,107,74,0.35) 0%, transparent 55%);
+  }
+
+  .proj-visual.blue {
+    background: linear-gradient(145deg, #0d1a2d 0%, #142236 100%);
+  }
+
+  .proj-visual.blue::before {
+    background: radial-gradient(circle at 70% 30%, rgba(28,61,107,0.4) 0%, transparent 55%);
+  }
+
+  .proj-body { padding: 30px; }
+
+  .proj-tag {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .proj-body h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  .proj-body p {
+    font-size: 0.83rem;
+    line-height: 1.75;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .proj-metrics {
+    display: flex;
+    gap: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .pm { display: flex; flex-direction: column; }
+
+  .pm-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .pm-val.green { color: var(--accent2); }
+  .pm-val.blue { color: var(--accent3); }
+
+  .pm-desc {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    margin-top: 3px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── IMPACT ── */
+  .impact { background: var(--surface); }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .impact-cell {
+    background: var(--card);
+    padding: 40px 24px;
+    text-align: center;
+    transition: background 0.2s;
+  }
+
+  .impact-cell:hover { background: var(--bg); }
+
+  .impact-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .impact-num.green { color: var(--accent2); }
+  .impact-num.blue { color: var(--accent3); }
+  .impact-num.gold { color: var(--gold); }
+
+  .impact-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { background: var(--bg); }
+
+  .tl-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .tl-list { position: relative; }
+
+  .tl-list::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .tl-item {
+    padding-left: 28px;
+    padding-bottom: 36px;
+    position: relative;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -3px; top: 8px;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .tl-date {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .tl-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .tl-co {
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .tl-item p {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* RIGHT SIDE - philosophy block */
+  .tl-philosophy {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 48px 40px;
+    border-radius: 3px;
+    position: sticky;
+    top: 100px;
+  }
+
+  .tl-philosophy h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+
+  .tl-philosophy h3 em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .philosophy-items { display: flex; flex-direction: column; gap: 18px; }
+
+  .phi-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .phi-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .phi-item p {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.6);
+  }
+
+  /* ── SKILLS ── */
+  .skills { background: var(--surface); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 22px 20px;
+    transition: all 0.2s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(139,74,28,0.08);
+  }
+
+  .skill-card h4 {
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  .stag {
+    font-size: 0.72rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 100px;
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+
+  .stag:hover {
+    background: rgba(139,74,28,0.08);
+    border-color: rgba(139,74,28,0.3);
+    color: var(--accent);
+  }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--accent);
+    padding: 80px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.08) 0%, transparent 60%);
+  }
+
+  .contact h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .contact p {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 36px;
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Syne Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    background: rgba(255,255,255,0.12);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    background: rgba(255,255,255,0.22);
+    transform: translateY(-2px);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; padding-top: 100px; }
+    .hero-right { display: none; }
+    .exp-grid { grid-template-columns: 1fr 1fr; }
+    .proj-grid { grid-template-columns: 1fr; }
+    .proj-card.wide { grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+    .tl-wrap { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 16px 20px; }
+    section { padding: 64px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Kiruthika Venkatesan</div>
+  <ul>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge"><span></span>Open to Sr PM-Tech Opportunities · Seattle, WA</div>
+    <h1>Sr PM-Tech,<br/><em>AI Monetization</em><br/>& Conversational<br/>Platforms</h1>
+    <p class="hero-desc">
+      5+ years leading mission-critical AI monetization initiatives from concept to successful launch — driving significant product and business growth across AI-powered conversational platforms, advertiser monetization ecosystems, and multi-channel ad intelligence products.
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:kiruthikavenkat2704@gmail.com" class="btn btn-primary">Get in Touch →</a>
+      <a href="#projects" class="btn btn-outline">View Projects</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-row">
+      <span class="stat-label-r">Years in AI Monetization PM</span>
+      <span class="stat-val-r">5+</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label-r">Task Completion Lift</span>
+      <span class="stat-val-r">35%</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label-r">Monetization ROI Increase</span>
+      <span class="stat-val-r green">25%</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label-r">Targeting Accuracy Gain</span>
+      <span class="stat-val-r blue">38%</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label-r">Integration Defect Reduction</span>
+      <span class="stat-val-r gold">40%</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label-r">Onboarding Time Reduced</span>
+      <span class="stat-val-r">50%</span>
+    </div>
+    <div class="stat-row">
+      <span class="stat-label-r">Advertiser NPS Improvement</span>
+      <span class="stat-val-r green">28%</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><span>✦</span>Concept to Launch</span>
+    <span class="ticker-item"><span>✦</span>AI Monetization Strategy</span>
+    <span class="ticker-item"><span>✦</span>Conversational AI Platforms</span>
+    <span class="ticker-item"><span>✦</span>Cross-Org Buy-In</span>
+    <span class="ticker-item"><span>✦</span>Product Life-Cycle Ownership</span>
+    <span class="ticker-item"><span>✦</span>KPIs & Business Requirements</span>
+    <span class="ticker-item"><span>✦</span>Engineering Partnership</span>
+    <span class="ticker-item"><span>✦</span>Mission-Critical Product Delivery</span>
+    <span class="ticker-item"><span>✦</span>Significant Business Growth</span>
+    <span class="ticker-item"><span>✦</span>Concept to Launch</span>
+    <span class="ticker-item"><span>✦</span>AI Monetization Strategy</span>
+    <span class="ticker-item"><span>✦</span>Conversational AI Platforms</span>
+    <span class="ticker-item"><span>✦</span>Cross-Org Buy-In</span>
+    <span class="ticker-item"><span>✦</span>Product Life-Cycle Ownership</span>
+    <span class="ticker-item"><span>✦</span>KPIs & Business Requirements</span>
+    <span class="ticker-item"><span>✦</span>Engineering Partnership</span>
+    <span class="ticker-item"><span>✦</span>Mission-Critical Product Delivery</span>
+    <span class="ticker-item"><span>✦</span>Significant Business Growth</span>
+  </div>
+</div>
+
+<!-- EXPERTISE -->
+<section class="expertise" id="expertise">
+  <div class="section-label">Core Expertise</div>
+  <div class="section-title">What I bring to AI-powered monetization platforms</div>
+
+  <div class="exp-grid">
+    <div class="exp-item fade-in">
+      <div class="exp-num">01</div>
+      <h3>Product Strategy & Life-Cycle</h3>
+      <p>Driving product strategy from concept to successful launch for mission-critical AI monetization initiatives — owning the full product life-cycle from design through go-to-market, with a track record of driving significant product and business growth.</p>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-num">02</div>
+      <h3>Cross-Org Buy-In & Alignment</h3>
+      <p>Creating buy-in for the plan across organizations and partner teams — bridging technical and business teams to collect and refine requirements, prioritize incoming work, and ensure all committed work is delivered on time.</p>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-num">03</div>
+      <h3>KPIs, Requirements & User Stories</h3>
+      <p>Establishing metrics and KPIs for success — developing detailed business requirements, user stories, and product specifications that give engineering and design teams clear, actionable direction from day one.</p>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-num">04</div>
+      <h3>Conversational AI & Agentic Platforms</h3>
+      <p>Deep expertise in AI-powered personal assistant monetization — multi-turn dialogue, permission workflows, progressive autonomy, trust and explainability frameworks for conversational AI products at scale.</p>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-num">05</div>
+      <h3>Engineering Partnership & Launch</h3>
+      <p>Partnering with engineering and partner teams to drive product launch and significant business growth — contributing to engineering discussions on technology decisions, evaluating LLM capabilities, and maintaining ownership post-launch.</p>
+    </div>
+    <div class="exp-item fade-in">
+      <div class="exp-num">06</div>
+      <h3>Executive-Level Influence</h3>
+      <p>Representing and advocating for critical customers and stakeholders during executive-level prioritization and planning — authoring PR/FAQ and OP1/OP2 narratives that secure VP/SVP sponsorship for greenfield product investments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="section-label">Featured Projects</div>
+  <div class="section-title">From concept to launch — every time</div>
+
+  <div class="proj-grid">
+    <div class="proj-card wide fade-in">
+      <div class="proj-visual">
+        <span style="position:relative;z-index:1;font-size:5rem;">🎙️</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">Sr PM-Tech · 18 Months · AI-Powered Monetization / Conversational AI</div>
+        <h3>AI-Powered Personal Assistant Monetization Experience Framework</h3>
+        <p>Drove full product strategy from concept to successful launch for AI-powered personal assistant monetization platform — defined detailed business requirements, user stories, and product specs; created cross-org buy-in; established KPIs; owned full product life-cycle from design through go-to-market. Partnered with engineering and partner teams to drive launch at scale.</p>
+        <div class="proj-metrics">
+          <div class="pm"><span class="pm-val">35%</span><span class="pm-desc">task completion lift</span></div>
+          <div class="pm"><span class="pm-val green">40%</span><span class="pm-desc">defect reduction</span></div>
+          <div class="pm"><span class="pm-val blue">30%</span><span class="pm-desc">faster headcount approval</span></div>
+          <div class="pm"><span class="pm-val">2</span><span class="pm-desc">greenfield investments secured</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card fade-in">
+      <div class="proj-visual green" style="min-height:180px;">
+        <span style="position:relative;z-index:1;font-size:3.5rem;">📊</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">Sr PM-Tech · 12 Months · Display / Video / Audio</div>
+        <h3>LLM-Powered Multi-Channel Advertiser Monetization & Intelligence Platform</h3>
+        <p>Drove product strategy and full life-cycle from concept to launch for LLM-powered monetization optimization platform — developed business requirements, user stories, and specs; partnered with engineering for product launch; established KPIs to track significant business growth across Display, Video, and Audio.</p>
+        <div class="proj-metrics">
+          <div class="pm"><span class="pm-val">38%</span><span class="pm-desc">targeting accuracy</span></div>
+          <div class="pm"><span class="pm-val green">25%</span><span class="pm-desc">monetization ROI</span></div>
+          <div class="pm"><span class="pm-val blue">35%</span><span class="pm-desc">faster onboarding</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-card fade-in">
+      <div class="proj-visual blue" style="min-height:180px;">
+        <span style="position:relative;z-index:1;font-size:3.5rem;">🔐</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">Sr PM-Tech · AdTech / Trust & Explainability</div>
+        <h3>Trust & Explainability Framework for AI Monetization Agent Actions</h3>
+        <p>Developed detailed product specifications for trust and explainability framework surfacing AI agent reasoning, trade-offs, and reversibility controls — partnered with engineering to drive launch; validated via A/B testing across 10,000+ sessions to measure business impact on monetization adoption.</p>
+        <div class="proj-metrics">
+          <div class="pm"><span class="pm-val">30%</span><span class="pm-desc">abandonment drop</span></div>
+          <div class="pm"><span class="pm-val green">38%</span><span class="pm-desc">trust score lift</span></div>
+          <div class="pm"><span class="pm-val blue">25%</span><span class="pm-desc">hallucination reduction</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="section-label">By the Numbers</div>
+  <div class="section-title">Driving significant product & business growth</div>
+
+  <div class="impact-grid fade-in">
+    <div class="impact-cell">
+      <div class="impact-num">35%</div>
+      <div class="impact-label">Task Completion<br/>Improvement</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num green">38%</div>
+      <div class="impact-label">Monetization Targeting<br/>Accuracy Increase</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num blue">25%</div>
+      <div class="impact-label">Monetization ROI<br/>Lift</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num gold">40%</div>
+      <div class="impact-label">Partner Team Delivery<br/>Acceleration</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num">50%</div>
+      <div class="impact-label">Onboarding Time<br/>Reduction</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num green">28%</div>
+      <div class="impact-label">Advertiser NPS<br/>Improvement</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num blue">30%</div>
+      <div class="impact-label">Faster Executive<br/>Headcount Approval</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num gold">45%</div>
+      <div class="impact-label">Manual Effort<br/>Reduced</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="timeline" id="experience">
+  <div class="section-label">Experience</div>
+  <div class="section-title">Career timeline</div>
+
+  <div class="tl-wrap">
+    <div class="tl-list fade-in">
+      <div class="tl-item">
+        <div class="tl-date">May 2025 – Sep 2025</div>
+        <h3>Sr PM-Tech, AI Monetization & Conversational Ad Platform</h3>
+        <div class="tl-co">FINRA, USA</div>
+        <p>Drove product strategy and full life-cycle from concept to launch for AI-powered personal assistant monetization platform. Created cross-org buy-in, established KPIs, developed detailed business requirements and user stories, and partnered with engineering to drive product launch and significant business growth.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Jul 2021 – Aug 2024</div>
+        <h3>Sr PM-Tech, AI-Powered Advertiser Monetization & Intelligence Platform</h3>
+        <div class="tl-co">Cognizant Technology Solutions</div>
+        <p>Drove product strategy and full life-cycle from concept to successful launch for LLM-powered monetization platform across Display, Video, and Audio. Built cross-org buy-in, established KPIs, developed business requirements and user stories, and partnered with engineering for launch and business growth.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Jul 2020 – Jul 2021</div>
+        <h3>PM-Tech, AdTech & Marketing Automation Platform</h3>
+        <div class="tl-co">Cognizant Technology Solutions</div>
+        <p>Led product initiative from concept to launch for API integrations connecting advertising monetization platforms to CRM and data systems — improved data consistency by 30% and reduced campaign errors by 25%.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">Aug 2024 – April 2026</div>
+        <h3>M.S. Information Technology</h3>
+        <div class="tl-co">University of Denver</div>
+        <p>Graduate studies with focus on AI systems and product management.</p>
+      </div>
+    </div>
+
+    <div class="tl-philosophy fade-in">
+      <h3>My product<br/><em>philosophy</em></h3>
+      <div class="philosophy-items">
+        <div class="phi-item">
+          <span class="phi-icon">🎯</span>
+          <p>Start with the customer and work backwards — every product decision, roadmap priority, and business requirement should trace back to a real customer need.</p>
+        </div>
+        <div class="phi-item">
+          <span class="phi-icon">🤝</span>
+          <p>Buy-in is a product — creating alignment across org and partner teams isn't overhead, it's how mission-critical products get launched and grow.</p>
+        </div>
+        <div class="phi-item">
+          <span class="phi-icon">📐</span>
+          <p>Detailed requirements aren't bureaucracy — precise business requirements, user stories, and specs are the contract between product and engineering that makes on-time delivery possible.</p>
+        </div>
+        <div class="phi-item">
+          <span class="phi-icon">📈</span>
+          <p>Ship, measure, iterate — establishing KPIs at launch and owning the full product life-cycle is how you turn a successful launch into significant business growth.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-label">Technical Skills</div>
+  <div class="section-title">What I bring to the table</div>
+
+  <div class="skills-grid fade-in">
+    <div class="skill-card">
+      <h4>AI Monetization</h4>
+      <div class="skill-tags">
+        <span class="stag">Personal Assistant AI</span>
+        <span class="stag">Agentic Frameworks</span>
+        <span class="stag">LLM Product Dev</span>
+        <span class="stag">Concept-to-Launch</span>
+        <span class="stag">Life-Cycle Ownership</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Product Strategy</h4>
+      <div class="skill-tags">
+        <span class="stag">PR/FAQ</span>
+        <span class="stag">OP1/OP2</span>
+        <span class="stag">VoC Systems</span>
+        <span class="stag">Business Requirements</span>
+        <span class="stag">User Stories</span>
+        <span class="stag">KPIs</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Technical PM</h4>
+      <div class="skill-tags">
+        <span class="stag">Conversational AI</span>
+        <span class="stag">Multi-turn Dialogue</span>
+        <span class="stag">REST/SOAP APIs</span>
+        <span class="stag">Engineering Discussions</span>
+        <span class="stag">Agile/SAFe</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h4>Analytics & Certs</h4>
+      <div class="skill-tags">
+        <span class="stag">A/B Testing</span>
+        <span class="stag">NPS</span>
+        <span class="stag">SQL</span>
+        <span class="stag">Amplitude</span>
+        <span class="stag">AWS Cloud Practitioner</span>
+        <span class="stag">SAFe PM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2>Let's build something meaningful</h2>
+  <p>Open to Sr PM-Tech roles in AI monetization, conversational AI platforms, and mission-critical product initiatives — Seattle, WA.</p>
+  <div class="contact-links">
+    <a href="mailto:kiruthikavenkat2704@gmail.com" class="contact-link">✉ kiruthikavenkat2704@gmail.com</a>
+    <a href="tel:7208135590" class="contact-link">📞 720-813-5590</a>
+    <a href="#" class="contact-link">💼 Portfolio</a>
+  </div>
+</section>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 65);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  document.querySelectorAll('.exp-item, .proj-card, .impact-cell, .skill-card').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 55}ms`;
+  });
+</script>
+</body>
+</html>
